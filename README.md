@@ -70,15 +70,22 @@ Then open the address Vite prints.
 
 ### With match history (optional)
 
-A small Express server can store finished matches in `server/data/matches.json`:
+A small Express server stores finished matches in `server/data/matches.json`:
 
 ```bash
 npm start
 ```
 
-That runs the server and the dev server together. **The game works perfectly well
-without it** — the published version on GitHub Pages has no backend at all, so the
-"recent matches" panel simply stays empty.
+That runs the API and the dev server together, and Vite proxies `/api` to the API on
+port 3001. Finished matches then appear in the "recent matches" panel.
+
+| Method | Route | Does |
+| --- | --- | --- |
+| `GET` | `/api/matches` | Returns the stored matches |
+| `POST` | `/api/matches` | Stores one result |
+
+**The game works perfectly well without it** — the published version on GitHub Pages
+has no backend at all, so the panel simply stays empty.
 
 ---
 
